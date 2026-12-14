@@ -29,7 +29,8 @@
     }
   },
   "imports": [
-    "tigr_json"
+    "tigr_json",
+    "tigr_json_value"
   ],
   "verified_targets": [
     "windows-x64"

@@ -1,38 +1,25 @@
 # Module map
 
-## Capabilities
-
-Distribution `tigr-json` installs with `daomai install tigr-json` and exposes `import tigr_json`. The source is `tigr_json.tg` and has no module dependencies. See the [README consumer example](README.md#import).
-
-| Capability | Public API | Verified targets |
-| --- | --- | --- |
-| Validate complete JSON containers and enforce UTF-8 size and nesting bounds | `parse_object`, `parse_array` | Windows x64, glibc Linux x64 |
-| Decode Unicode strings and signed integers with a caller-provided fallback | `JsonObject.text`, `JsonObject.integer`, `JsonObject.boolean` | Windows x64, glibc Linux x64 |
-| Inspect raw nested tokens and enumerate array size | `JsonObject.has`, `JsonObject.raw`, `JsonArray.raw`, `JsonArray.size` | Windows x64, glibc Linux x64 |
-
-The source signatures below were generated from the .tg source tree for **tigr-json**.
-
-- Distribution/import identifiers: `tigr_json`
+Distribution `tigr-json` installs with `daomai install tigr-json`. It has no module dependencies. User documentation is in [docs/](docs/README.md).
 
 ## Source ownership
 
-- `tigr_json.tg`
+| Import | Source |
+| --- | --- |
+| `tigr_json` | `tigr_json/__init__.tg` |
+| `tigr_json_value` | `tigr_json_value.tg` |
 
-## Public API
+## Capabilities
 
-- `tigr_json.tg` â€” `boolean(self, key: str, fallback: bool)`
-- `tigr_json.tg` â€” `has(self, key: str)`
-- `tigr_json.tg` â€” `integer(self, key: str, fallback: int)`
-- `tigr_json.tg` â€” `parse_array(source: str, max_bytes: int = 1048576, max_depth: int = 32)`
-- `tigr_json.tg` â€” `parse_object(source: str, max_bytes: int = 1048576, max_depth: int = 32)`
-- `tigr_json.tg` â€” `raw(self, index: int, fallback: str)`
-- `tigr_json.tg` â€” `raw(self, key: str, fallback: str)`
-- `tigr_json.tg` â€” `size(self)`
-- `tigr_json.tg` â€” `text(self, key: str, fallback: str)`
+| Capability | Public API |
+| --- | --- |
+| Validate complete JSON containers and enforce UTF-8 size and nesting bounds | `parse_object`, `parse_array` |
+| Decode Unicode strings, signed integers and booleans with a caller-provided fallback | `JsonObject.text`, `JsonObject.integer`, `JsonObject.boolean` |
+| Inspect raw nested tokens and enumerate array size | `JsonObject.has`, `JsonObject.raw`, `JsonArray.raw`, `JsonArray.size` |
+| Parse any value into a tree, serde_json compatible | `sj_parse`, `sj_parse_bytes`, `SjVal`, `SjResult` |
+| Build and write compact or pretty JSON | `sj_null`, `sj_bool`, `sj_int`, `sj_str`, `sj_f32`, `sj_f64`, `sj_arr`, `sj_map`, `sj_struct`, `sj_push`, `sj_set`, `sj_dumps`, `sj_dumps_pretty` |
+| serde-like typed readers | `SjDec`, `sj_dec_*`, `sj_is_null` |
 
 ## Dependencies
 
-- No import edges found.
-
-- `tigr_json_value.tg`: JSON value tree, serde_json-compatible parser and compact/pretty writer, typed readers (import `tigr_json_value`).
-- `tigr_json_value.tg` binary32 and typed-reader additions: `sj_f32`, `sj_f32_text`, `sj_f64`, `sj_dec_float`, `sj_dec_f32`, `sj_dec_u16`, `sj_dec_u8`, `sj_dec_usize`, `sj_dec_enum`, `sj_is_null`.
+No import edges.
