@@ -340,9 +340,9 @@ def parse_object(source: str, max_bytes: int = 1048576, max_depth: int = 32) -> 
     return result
 
 
-def _array_values(source: str, max_depth: int) -> tuple[list[str], int]:
+def _array_values(source: str, start: int, max_depth: int) -> tuple[list[str], int]:
     values: list[str] = []
-    index: int = _skip_space(source, 1)
+    index: int = _skip_space(source, start)
     if index < len(source) and source[index] == "]":
         return values, 0 if _skip_space(source, index + 1) == len(source) else 6
     while index < len(source):
@@ -369,7 +369,7 @@ def parse_array(source: str, max_bytes: int = 1048576, max_depth: int = 32) -> J
     if index >= len(source) or source[index] != "[":
         result.error_code = 2
         return result
-    values: tuple[list[str], int] = _array_values(source, max_depth)
+    values: tuple[list[str], int] = _array_values(source, index + 1, max_depth)
     result.values = values[0]
     result.error_code = values[1]
     return result
