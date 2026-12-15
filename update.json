@@ -4,8 +4,17 @@
   "summary": "JSON with a bounded object/array decoder and a value tree that parses and writes like serde_json; no dependencies.",
   "domain": "data-formats",
   "use_when": "Parse or generate JSON safely with size limits and typed field accessors.",
-  "keywords": ["json", "serde_json", "parse", "serialize", "decoder", "value tree", "object", "array"],
-  "latest": "v0.4.0",
+  "keywords": [
+    "json",
+    "serde_json",
+    "parse",
+    "serialize",
+    "decoder",
+    "value tree",
+    "object",
+    "array"
+  ],
+  "latest": "v0.4.1",
   "versions": {
     "v0.1.1": {
       "url": "https://github.com/conkiubebong/tigr-json/releases/download/v0.1.1/tigr-json-v0.1.1.zip",
@@ -35,6 +44,12 @@
       "url": "https://github.com/conkiubebong/tigr_json/releases/download/v0.4.0/tigr_json-v0.4.0.zip",
       "sha256": "dd0f6a593f8e0a7f103ad05166f9c92b5fc5af8f39ab7dc9cee87733c58ec880",
       "date": "2026-12-15",
+      "dependencies": {}
+    },
+    "v0.4.1": {
+      "url": "https://github.com/conkiubebong/tigr_json/releases/download/v0.4.1/tigr_json-v0.4.1.zip",
+      "sha256": "f25d242d4dd69006c7c6100b043f3f185e30103abeee989512477397430d6ab4",
+      "date": "2026-12-16",
       "dependencies": {}
     }
   },
