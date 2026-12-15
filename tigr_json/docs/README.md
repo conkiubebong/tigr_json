@@ -1,4 +1,4 @@
-# tigr-json documentation
+# tigr_json documentation
 
 The module has two independent imports. Pick by what you need to do.
 
@@ -11,4 +11,4 @@ The module has two independent imports. Pick by what you need to do.
 | Check which platforms were tested | | [Platforms](platforms.md) |
 | Change the module or run its tests | | [Development](development.md) |
 
-Install with `daomai install tigr-json`. The module has no dependencies on other modules.
+Install with `daomai install tigr_json`. The module has no dependencies on other modules.

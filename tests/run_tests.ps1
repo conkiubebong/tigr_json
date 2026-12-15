@@ -1,4 +1,4 @@
-# tigr-json tests. Needs the DaoMai compiler and tigr-bytesutil (hexcodec) for the test kit.
+# tigr_json tests. Needs the DaoMai compiler and tigr_bytesutil (hexcodec) for the test kit.
 #   powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1 [-Daomai PATH] [-BytesUtil DIR]
 # Build output goes to a temporary folder; the exit code is 0 only when every test passes.
 param(
@@ -7,6 +7,7 @@ param(
 )
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent $here
+if ($BytesUtil -eq "") { $BytesUtil = Join-Path (Split-Path -Parent $root) "tigr_bytesutil" }
 $out = Join-Path ([IO.Path]::GetTempPath()) "tigr-json-tests"
 New-Item -ItemType Directory -Force $out | Out-Null
 $paths = @("--path", $root, "--path", $here)

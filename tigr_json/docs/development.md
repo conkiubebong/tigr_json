@@ -13,7 +13,7 @@ The two imports do not depend on each other. See the [module map](../MODULE_MAP.
 
 ## Tests
 
-The test kit needs `hexcodec` from tigr-bytesutil. From the repository root:
+The test kit needs `hexcodec` from tigr_bytesutil. From the repository root:
 
 ```
 powershell -ExecutionPolicy Bypass -File tests\run_tests.ps1 -BytesUtil <folder with hexcodec.tg>

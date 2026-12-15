@@ -1,6 +1,6 @@
 # Module map
 
-Distribution `tigr-json` installs with `daomai install tigr-json`. It has no module dependencies. User documentation is in [docs/](docs/README.md).
+Distribution `tigr_json` installs with `daomai install tigr_json`. It has no module dependencies. User documentation is in [docs/](docs/README.md).
 
 ## Source ownership
 

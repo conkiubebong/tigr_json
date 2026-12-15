@@ -1,5 +1,5 @@
 {
-  "name": "tigr-json",
+  "name": "tigr_json",
   "description": "Bounded JSON object and array decoding for safe Tigr applications.",
   "latest": "v0.3.1",
   "versions": {

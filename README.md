@@ -1,11 +1,11 @@
-# tigr-json
+# tigr_json
 
 JSON for Tigr: a bounded decoder for one object or array, and a value tree that parses and writes the way serde_json does. No module dependencies. Verified on Windows x64.
 
 ## Install
 
 ```
-daomai install tigr-json
+daomai install tigr_json
 ```
 
 ## Quick start
