@@ -1,6 +1,10 @@
 {
   "name": "tigr_json",
   "description": "Bounded JSON object and array decoding for safe Tigr applications.",
+  "summary": "JSON with a bounded object/array decoder and a value tree that parses and writes like serde_json; no dependencies.",
+  "domain": "data-formats",
+  "use_when": "Parse or generate JSON safely with size limits and typed field accessors.",
+  "keywords": ["json", "serde_json", "parse", "serialize", "decoder", "value tree", "object", "array"],
   "latest": "v0.4.0",
   "versions": {
     "v0.1.1": {
