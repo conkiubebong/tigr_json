@@ -477,7 +477,8 @@ def sj_parse_bytes(data: list[u8]) -> SjResult:
         i += 1
     if not sj_utf8_valid(data):
         return r
-    return sj_parse(data.decode_utf8())
+    text: str = data.decode_utf8()
+    return sj_parse(text)
 
 
 def sj_utf8_valid(data: list[u8]) -> bool:
