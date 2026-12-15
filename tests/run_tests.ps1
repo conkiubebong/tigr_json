@@ -8,7 +8,7 @@ param(
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent $here
 if ($BytesUtil -eq "") { $BytesUtil = Join-Path (Split-Path -Parent $root) "tigr_bytesutil" }
-$out = Join-Path ([IO.Path]::GetTempPath()) "tigr-json-tests"
+$out = Join-Path ([IO.Path]::GetTempPath()) "tigr_json-tests"
 New-Item -ItemType Directory -Force $out | Out-Null
 $paths = @("--path", $root, "--path", $here)
 if ($BytesUtil -ne "") { $paths += @("--path", $BytesUtil) }

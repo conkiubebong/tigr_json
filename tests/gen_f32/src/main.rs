@@ -1,4 +1,4 @@
-//! Golden data for the f32 writer and the typed readers added in tigr-json v0.3.0, produced by
+//! Golden data for the f32 writer and the typed readers added in tigr_json v0.3.0, produced by
 //! serde_json 1.0.157 (zmij float printing). Not covered, by design: a `usize` above 2^63-1, a struct\n//! read from a JSON array. Usage: `cargo run -- OUT_DIR` writes golden_f32.txt and golden_dec.txt.
 
 use serde::Deserialize;

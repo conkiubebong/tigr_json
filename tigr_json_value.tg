@@ -1,4 +1,4 @@
-# tigr-json / tigr_json_value.tg
+# tigr_json / tigr_json_value.tg
 #
 # A serde_json::Value work-alike: a JSON tree, a parser that accepts and
 # rejects what serde_json::from_str / from_slice does, writers that print what to_vec /

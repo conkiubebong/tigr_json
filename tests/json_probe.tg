@@ -18,7 +18,7 @@ items = parse_array('[1,{"ready":true},[false]]')
 assert items.error_code == 0 and items.size() == 3
 assert items.raw(1, "") == '{"ready":true}'
 assert parse_array('[1,]').error_code != 0
-print("tigr-json probe passed")
+print("tigr_json probe passed")
 
 # Complete documents, including the empty-container paths.
 assert parse_object(" \t{}\r\n").error_code == 0
