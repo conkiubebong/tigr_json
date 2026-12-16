@@ -1,0 +1,14 @@
+from tigr_json import JsonObject, parse_object
+
+def main() -> None:
+    source: str = '{"cookie_live_pass":"secret","sign_internet_key":"key","version":"3.5.0"}'
+    i: int = 0
+    while i < 100:
+        obj: JsonObject = parse_object(source)
+        assert obj.error_code == 0
+        obj.values = {}
+        del obj
+        i += 1
+    del source
+
+main()

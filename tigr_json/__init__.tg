@@ -314,7 +314,9 @@ def parse_object(source: str, max_bytes: int = 1048576, max_depth: int = 32) -> 
                         if key_end < 0:
                             result.error_code = 4
                         else:
-                            key: str = _decode_string(source[index:key_end], "")
+                            raw_key: str = source[index:key_end]
+                            key: str = _decode_string(raw_key, "")
+                            del raw_key
                             if key in result.values:
                                 result.error_code = 5
                             else:
