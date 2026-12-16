@@ -295,48 +295,53 @@ def parse_object(source: str, max_bytes: int = 1048576, max_depth: int = 32) -> 
     result: JsonObject = JsonObject()
     if max_depth < 1 or not _fits_utf8(source, max_bytes):
         result.error_code = 1
-        return result
-    index: int = _skip_space(source, 0)
-    if index >= len(source) or source[index] != "{":
-        result.error_code = 2
-        return result
-    index = _skip_space(source, index + 1)
-    if index < len(source) and source[index] == "}":
-        if _skip_space(source, index + 1) != len(source):
-            result.error_code = 10
-        return result
-    while index < len(source):
-        if source[index] != '"':
-            result.error_code = 3
-            return result
-        key_end: int = _scan_string(source, index)
-        if key_end < 0:
-            result.error_code = 4
-            return result
-        key: str = _decode_string(source[index:key_end], "")
-        if key in result.values:
-            result.error_code = 5
-            return result
-        index = _skip_space(source, key_end)
-        if index >= len(source) or source[index] != ":":
-            result.error_code = 6
-            return result
-        value_start: int = _skip_space(source, index + 1)
-        value_end: int = _scan_value(source, value_start, 1, max_depth)
-        if value_end < 0:
-            result.error_code = 7
-            return result
-        result.values[key] = source[value_start:value_end]
-        index = _skip_space(source, value_end)
-        if index < len(source) and source[index] == "}":
-            if _skip_space(source, index + 1) != len(source):
-                result.error_code = 10
-            return result
-        if index >= len(source) or source[index] != ",":
-            result.error_code = 8
-            return result
-        index = _skip_space(source, index + 1)
-    result.error_code = 9
+    else:
+        index: int = _skip_space(source, 0)
+        if index >= len(source) or source[index] != "{":
+            result.error_code = 2
+        else:
+            index = _skip_space(source, index + 1)
+            if index < len(source) and source[index] == "}":
+                if _skip_space(source, index + 1) != len(source):
+                    result.error_code = 10
+            else:
+                closed: bool = False
+                while index < len(source) and result.error_code == 0 and not closed:
+                    if source[index] != '"':
+                        result.error_code = 3
+                    else:
+                        key_end: int = _scan_string(source, index)
+                        if key_end < 0:
+                            result.error_code = 4
+                        else:
+                            key: str = _decode_string(source[index:key_end], "")
+                            if key in result.values:
+                                result.error_code = 5
+                            else:
+                                index = _skip_space(source, key_end)
+                                if index >= len(source) or source[index] != ":":
+                                    result.error_code = 6
+                                else:
+                                    value_start: int = _skip_space(source, index + 1)
+                                    value_end: int = _scan_value(source, value_start, 1, max_depth)
+                                    if value_end < 0:
+                                        result.error_code = 7
+                                    else:
+                                        token: str = source[value_start:value_end] + ""
+                                        result.values[key] = token
+                                        del token
+                                        del key
+                                        index = _skip_space(source, value_end)
+                                        if index < len(source) and source[index] == "}":
+                                            if _skip_space(source, index + 1) != len(source):
+                                                result.error_code = 10
+                                            closed = True
+                                        elif index >= len(source) or source[index] != ",":
+                                            result.error_code = 8
+                                        else:
+                                            index = _skip_space(source, index + 1)
+                if result.error_code == 0 and not closed:
+                    result.error_code = 9
     return result
 
 
