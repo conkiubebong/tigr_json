@@ -14,7 +14,7 @@
     "object",
     "array"
   ],
-  "latest": "v0.4.1",
+  "latest": "v0.4.2",
   "versions": {
     "v0.1.1": {
       "url": "https://github.com/conkiubebong/tigr-json/releases/download/v0.1.1/tigr-json-v0.1.1.zip",
@@ -51,6 +51,12 @@
       "sha256": "f25d242d4dd69006c7c6100b043f3f185e30103abeee989512477397430d6ab4",
       "date": "2026-12-16",
       "dependencies": {}
+    },
+    "v0.4.2": {
+      "url": "https://github.com/conkiubebong/tigr_json/releases/download/v0.4.2/tigr_json-v0.4.2.zip",
+      "sha256": "7ad94434ac310de49be01d72c4241443f9cbd42d5ca20bebee5132658ae8b82d",
+      "date": "2026-12-17",
+      "dependencies": {}
     }
   },
   "imports": [
@@ -58,6 +64,7 @@
     "tigr_json_value"
   ],
   "verified_targets": [
-    "windows-x64"
+    "windows-x64",
+    "linux-x64"
   ]
 }
