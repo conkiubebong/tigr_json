@@ -65,9 +65,9 @@
       "dependencies": {}
     },
     "v0.4.4": {
-      "url": "https://raw.githubusercontent.com/conkiubebong/tigr_json/main/releases/tigr_json-v0.4.4.zip",
+      "url": "https://github.com/conkiubebong/tigr_json/releases/download/v0.4.4/tigr_json-v0.4.4.zip",
       "sha256": "187e7f7a7e399f4367304895ee427ae8092dd6283e8b91d9d78f2d4eb98abbcc",
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "dependencies": {}
     }
   },
