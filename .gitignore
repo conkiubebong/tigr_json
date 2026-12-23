@@ -5,3 +5,4 @@ __tgcache__/
 *.zip
 target/
 tests/gen_f32/target/
+modules/
